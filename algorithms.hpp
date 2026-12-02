@@ -30,24 +30,24 @@ std::vector<int> fcfs(std::vector<int> requests, int startingPosition, int& tota
 // Shortest Seek Time First
 std::vector<int> sstf(std::vector<int> requests, int startingPosition, int& totalDistance) {
 
-    std::vector<int> queue = requests;
+    std::vector<int> queue;
+    int n = requests.size();
     int cabecotePosition = startingPosition;
     int stepCounter = 1;
     // TODO: Mandar para a saída padrão o passo a passo da execução do
     // algoritmo, atualizando a distância percorrida, e retornar um
     // vector que mostra a ordem final de processamento das solicitações
 
-    while(queue.size() > 0) {
-        int n = queue.size();
+    for(int r = 0; r < requests.size(); r++) {
 
-        for(int i = 0; i < n-1; i++) {
+        for(int i = r; i < n-1; i++) {
             bool swapped = false;
 
-            for(int j = 0; j < (n-1)-i; j++) {
-                if(abs(cabecotePosition - queue[j]) > abs(cabecotePosition - queue[j+1])) { 
-                    int temp = queue[j+1];
-                    queue[j+1] = queue[j];
-                    queue[j] = temp;
+            for(int j = r; j < (n-1)-i; j++) {
+                if(abs(cabecotePosition - requests[j]) > abs(cabecotePosition - requests[j+1])) {
+                    int temp = requests[j+1];
+                    requests[j+1] = requests[j];
+                    requests[j] = temp;
                     swapped = true;
                 }
             }
@@ -55,14 +55,15 @@ std::vector<int> sstf(std::vector<int> requests, int startingPosition, int& tota
             if(!swapped) { break; }
         }
 
-        totalDistance += abs(cabecotePosition - queue[0]);
-        cabecotePosition = queue[0];
+        totalDistance += abs(cabecotePosition - requests[r]);
+        cabecotePosition = requests[r];
 
         std::cout << "\n" << stepCounter++ << "º Passo:\n"
-            << queue[0] << " adicionado à fila.\n"
+            << requests[r] << " adicionado à fila.\n"
             << "Distância percorrida acumulada: " << totalDistance << "\n" << std::endl;
-        
-        queue.erase(queue.begin());
+
+        queue.push_back(requests[r]);
+
     }
 
     return queue;
