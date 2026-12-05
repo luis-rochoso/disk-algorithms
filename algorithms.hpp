@@ -31,9 +31,41 @@ std::vector<int> fcfs(std::vector<int> requests, int startingPosition, int& tota
 std::vector<int> sstf(std::vector<int> requests, int startingPosition, int& totalDistance) {
 
     std::vector<int> queue;
+    int n = requests.size();
+    int cabecotePosition = startingPosition;
+    int stepCounter = 1;
     // TODO: Mandar para a saída padrão o passo a passo da execução do
     // algoritmo, atualizando a distância percorrida, e retornar um
     // vector que mostra a ordem final de processamento das solicitações
+
+    for(int r = 0; r < requests.size(); r++) {
+
+        for(int i = r; i < n-1; i++) {
+            bool swapped = false;
+
+            for(int j = r; j < (n-1)-i; j++) {
+                if(abs(cabecotePosition - requests[j]) > abs(cabecotePosition - requests[j+1])) {
+                    int temp = requests[j+1];
+                    requests[j+1] = requests[j];
+                    requests[j] = temp;
+                    swapped = true;
+                }
+            }
+
+            if(!swapped) { break; }
+        }
+
+        totalDistance += abs(cabecotePosition - requests[r]);
+        cabecotePosition = requests[r];
+
+        std::cout << "\n" << stepCounter++ << "º Passo:\n"
+            << requests[r] << " adicionado à fila.\n"
+            << "Distância percorrida acumulada: " << totalDistance << "\n" << std::endl;
+
+        queue.push_back(requests[r]);
+
+    }
+
     return queue;
 }
 
