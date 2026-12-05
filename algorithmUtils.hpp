@@ -93,6 +93,60 @@ void showResult(std::vector<int> finalQueue, int totalDistance) {
     getline(std::cin, buffer);
 }
 
+void testSuite(std::vector<int> requests, int startingPosition) {
+
+    bool testingLoop {true};
+    std::string sysMessage {""};
+
+    while (testingLoop == true) {
+        printAlgorithmChoosingText(sysMessage);
+        std::cout << "Sequência de solicitações para o teste: ";
+        printQueue(requests);
+        std::cout << "\nPosição inicial do cabeçote: " << startingPosition << std::endl;
+
+        std::string input {""};
+        getline(std::cin, input);
+        int choice = chooseAlgorithm(input);
+
+        std::vector<int> finalQueue;
+        int totalDistance = 0;
+
+        switch (choice)
+        {
+        case 1:
+            finalQueue = fcfs(requests, startingPosition, totalDistance);
+            showResult(finalQueue, totalDistance);
+            break;
+        
+        case 2:
+            finalQueue = sstf(requests, startingPosition, totalDistance);
+            showResult(finalQueue, totalDistance);
+            break;
+        
+        case 3:
+            finalQueue = scan(requests, startingPosition, totalDistance);
+            showResult(finalQueue, totalDistance);
+            break;
+        
+        case 4:
+            finalQueue = c_scan(requests, startingPosition, totalDistance);
+            showResult(finalQueue, totalDistance);
+            break;
+        
+        case 5:
+            testingLoop = false;
+            break;
+
+        default:
+            sysMessage = "Opção inválida. Tente novamente.\n";
+            break;
+        }
+
+        finalQueue.clear();
+    }
+
+}
+
 void customTestSuite() {
 
     bool testingLoop {true};
