@@ -100,7 +100,6 @@ void testSuite(std::vector<int> requests, int startingPosition) {
 
     while (testingLoop == true) {
         printAlgorithmChoosingText(sysMessage);
-        std::cout << "Sequência de solicitações para o teste: ";
         printQueue(requests);
         std::cout << "\nPosição inicial do cabeçote: " << startingPosition << std::endl;
 
